@@ -2,10 +2,12 @@
 layout: default
 title: Gildle — 산책 경로 추천
 permalink: /gildle/
-nav_order: 5
+nav_exclude: true
 ---
 
 # Gildle — 반려견 산책 경로 추천
+
+> 2026-10 기준 기록. 메뉴에서는 빠졌고(대표 프로젝트는 [Kumoniji](/kumoniji/)), 길들 앱 출시는 따로 진행 중이다.
 
 > 서울 전역 보행 그래프에 나무·결빙·경사 점수와 건물 그림자를 입혀, 계절과 시간대에 맞는 산책 경로 후보를 이유와 함께 보여 주는 서비스. 웹과 안드로이드 앱(길들)이 같은 API로 같은 기능을 제공한다.
 
@@ -121,7 +123,7 @@ shade_scores_MM.json (12벌, 한 벌 13분 · 20MB)
 ```
 "강아지 병원으로 가는 최단 경로 알려줘" / "오늘은 그늘로만 40분"
     │
-    ▼  EXAONE 7.8B 이해 → {kind, minutes, distance_km, preference, stops, destination} → 규칙 검증
+    ▼  EXAONE 2.4B 이해 → {kind, minutes, distance_km, preference, stops, destination} → 규칙 검증
     ├─ 목적지 종류(동물병원…)만 오면 카카오 로컬로 출발지 3km 안 가장 가까운 장소를 도착지로
     ├─ 들를 곳(stops)이 있으면 빠른·그늘·푸른·편한 길 후보 전부가 그 장소를 경유
     └─ 루프면 목표 거리·제한 시간 안에서 들를 곳 지나는 루프 우선
@@ -143,7 +145,7 @@ shade_scores_MM.json (12벌, 한 벌 13분 · 20MB)
 
 2026-09-28~29에 웹에만 기능이 들어가면서 이틀 만에 둘이 벌어졌다(웹은 경로 후보·문장 추천,
 앱은 경로 1개·거리 슬라이더). 09-30에 **같은 API·같은 상태 모델·같은 표기**로 통일했다 —
-화면부터가 아니라 데이터 모양부터 맞췄다. 앱은 v1.0.1(빌드 2) 번들까지 만들었고 Play 출시를 준비 중이다.
+화면부터가 아니라 데이터 모양부터 맞췄다. 앱은 AAB 1.0.5(2026-10)까지 만들었고 Play 출시를 준비 중이다.
 
 ---
 
@@ -156,7 +158,7 @@ shade_scores_MM.json (12벌, 한 벌 13분 · 20MB)
 | 앱 | Flutter · Riverpod · Dio · flutter_naver_map · geolocator |
 | 데이터 | OpenStreetMap / osmnx · 브이월드 건물 · 서울 열린데이터(가로수·결빙) · SRTM 고도 · 카카오 로컬 |
 | 알고리즘 | A* (가중 최단 경로) · 그리드 최근접 인덱스 · 태양 위치(NOAA 근사) · shapely STRtree |
-| LLM | EXAONE 3.5 7.8B (문장 이해, Ollama) |
+| LLM | EXAONE 3.5 2.4B (문장 이해, Ollama) |
 | 테스트 | pytest 256건 (레이어별 단위·통합) · `flutter analyze` / `flutter test` |
 
 ---

@@ -1,41 +1,41 @@
 name: "suvisdev"
-tagline: "AI 영화 추천(Mova)과 반려견 산책 경로(Gildle)를 하나의 모듈러 모놀리식 플랫폼에 통합"
-period: "2026.07.08 ~ 2026.09.30 (약 12주, v1 마감)"
+tagline: "AI 영화 추천(Mova)과 4인 타일 게임(Kumoniji)을 노트북 한 대로 운영하는 개인 플랫폼"
+period: "플랫폼 v1 2026.07.08 ~ 2026.09.30 (약 12주) · 쿠모니지 2026.11.18 제작 시작"
 team_size: "1명 (개인 프로젝트)"
 my_role: "풀스택 개발 · ML 파이프라인 · 인프라 · 데이터 수집"
 
 problem: >-
   (1) 영화 추천: 수천 편 속에서 취향에 맞는 영화를 고르는 데 시간이 들고,
   LLM 챗봇은 없는 극장과 상영 시간을 지어낸다.
-  Mova는 직접 파인튜닝한 소형 모델이 도구를 골라 부르고,
+  Mova는 문장을 6칸으로 읽고 직접 파인튜닝한 소형 모델(LoRA)로 추천하며,
   사실은 데이터에서 가져와 답한다.
-  (2) 산책 경로: 반려견과 산책할 때 그늘·경사·결빙·들를 곳을 고려한
-  경로를 찾기 어렵다. Gildle은 서울 전역 보행 그래프에 환경 점수와 건물 그림자를 입혀
-  계절·시간대별 경로 후보를 이유와 함께 보여 준다.
+  (2) 타일 게임: 규칙을 사례 파일(cases.json)로 먼저 정하고 서버가 판정해,
+  앱(Flutter)과 서버의 규칙이 어긋나지 않고 대전에서 앱을 고쳐 부정하게 낼 수 없는
+  4인 타일 게임 Kumoniji를 만든다.
 
 sub_projects:
   - name: "Mova"
     tagline: "AI 영화 추천 · 채팅 에이전트 · 리뷰 · 랭킹"
     description: >-
-      파인튜닝한 EXAONE 3.5 2.4B가 채팅의 판단(도구 10개 중 선택)과 추천을 맡고
+      파인튜닝한 EXAONE 3.5 2.4B LoRA가 추천을 맡고(운영 채팅은 6칸 이해 경로, 판단 에이전트 v9는 꺼 둠)
       Gemini가 폴백과 리뷰 요약을 맡는 영화 플랫폼. 카탈로그 3,919편,
       봤어요·별점 기록, 에디터 리뷰, 박스오피스 랭킹, 예매 시간표.
-  - name: "Gildle"
-    tagline: "반려견 산책 경로 추천 (웹 · 안드로이드 앱)"
+  - name: "Kumoniji"
+    tagline: "4인 타일 게임 (Flutter 앱 · FastAPI 서버)"
     description: >-
-      서울 전역 보행 그래프(간선 약 23만)에 수관·결빙·경사 점수와
-      건물 약 80만 동의 그림자(월별 × 시간대)를 입혀,
-      빠른·그늘·푸른·편한 길 후보를 이유와 함께 제시하는 산책 경로 추천 서비스.
+      1~13 × 무늬 4개 52장으로 4인이 더 센 조합을 내며 손패를 먼저 터는 게임.
+      서버가 판정하고 앱은 상태만 그린다. 봇 3단계(1,000판 하네스), 4개 언어,
+      대전 서버(WebSocket, 서버만 운영 반영·앱은 준비 중)·재화 원장까지, 출시는 앱만.
 
 features:
   - title: "영화 채팅 에이전트"
-    description: "판단 모델(EXAONE 3.5 2.4B LoRA)이 도구 10개 중 다음 행동을 고른다. 출연진·시간표·OTT 같은 사실은 코드 템플릿이 답하고, 인자 근거·반복 호출·호출 예산은 코드가 막는다."
+    description: "판단 모델(EXAONE 3.5 2.4B LoRA)이 도구 10개 중 다음 행동을 고르게 만들어 평가했다(운영은 8GB VRAM 문제로 꺼 두고 6칸 이해 경로 사용, ADR-0010). 켜면 출연진·시간표·OTT 같은 사실은 코드 템플릿이 답하고, 인자 근거·반복 호출·호출 예산은 코드가 막는다."
   - title: "AI 맞춤 영화 추천"
-    description: "EXAONE 3.5 2.4B LoRA(GGUF)를 집 서버 GPU에서 서빙. 실패하면 Gemini로 자동 전환하고(연속 2회 실패 시 60초 우회) 살아나면 자동 복귀한다."
+    description: "EXAONE 3.5 2.4B LoRA(GGUF)를 노트북 GPU에서 서빙. 실패하면 Gemini로 자동 전환하고(연속 2회 실패 시 60초 우회) 살아나면 자동 복귀한다."
   - title: "봤어요 · 별점 · 취향"
-    description: "채팅 한 문장으로 기록하고 취향 기반 추천·비슷한 영화·취향 요약에 쓴다. 제목 일부만 말해도, 후보 중에서 골라도 이어진다."
+    description: "채팅 한 문장으로 기록하고 취향 기반 추천·비슷한 영화에 쓴다(취향 요약은 에이전트를 켤 때만). 제목 일부만 말해도, 후보 중에서 골라도 이어진다."
   - title: "에디터 리뷰 자동 생성"
-    description: "뉴스 요약으로 리뷰를 만들고 감정분석 LoRA로 별점을 매긴다. 근거가 된 기사 링크와 신뢰도 배지를 함께 보여 준다."
+    description: "뉴스 요약으로 리뷰를 만든다(감정분석 LoRA 별점은 GPU가 필요해 운영 파드에선 꺼 둠). 근거가 된 기사 링크와 신뢰도 배지를 함께 보여 준다."
   - title: "박스오피스 랭킹 · 개봉 예정작"
     description: "KOFIC API로 일별·주간·월간 한국 박스오피스 집계. TMDB API로 개봉 예정작 자동 갱신."
   - title: "산책 경로 후보"
@@ -53,33 +53,33 @@ tech:
   - category: mobile
     items: ["Flutter", "Dart", "Riverpod", "네이버 지도 SDK"]
   - category: ai
-    items: ["EXAONE 3.5 2.4B LoRA (추천 GGUF · 판단 에이전트 v9)", "EXAONE 3.5 7.8B (문장 이해)", "Google Gemini API (폴백·요약)", "bge-m3 임베딩"]
+    items: ["EXAONE 3.5 2.4B LoRA (추천 GGUF · 판단 에이전트 v9는 운영 꺼 둠)", "EXAONE 3.5 2.4B (6칸 문장 이해)", "EXAONE 3.5 7.8B (홈 채팅·뉴스 요약)", "Google Gemini API (폴백·요약)", "bge-m3 임베딩"]
   - category: data
     items: ["TMDB API", "KOFIC/KOBIS API", "카카오 로컬 API", "브이월드 건물", "OpenStreetMap / osmnx", "SRTM 고도", "서울 열린데이터"]
   - category: infra
-    items: ["k3s (집 서버 + 노트북 온프레미스)", "Tailscale", "Docker", "llama.cpp · Ollama", "Cloudflare Tunnel", "Vercel", "AWS S3"]
+    items: ["k3s (노트북 한 대 온프레미스)", "Docker", "llama.cpp · Ollama", "Cloudflare Tunnel", "Vercel", "AWS S3"]
 
 architecture:
   description: >-
     모듈러 모놀리식 + 스타 토폴로지. ontology(Hub)가 공통 AI 파이프라인·에이전트 루프·이벤트 버스를,
     mova·gildle·viewer(Spoke)가 각 도메인 로직을 담당한다.
-    Next.js 프론트(Vercel)가 Cloudflare Tunnel을 거쳐 노트북 또는 집 서버의 k3s 파드(FastAPI)를 호출하고,
-    영화 추천은 집 서버의 llama.cpp 서버(EXAONE LoRA GGUF)가, 실패하면 Gemini가 받는다.
+    Next.js 프론트(Vercel)가 Cloudflare Tunnel을 거쳐 노트북의 k3s 파드(FastAPI)를 호출하고,
+    영화 추천은 노트북의 llama.cpp 서버(EXAONE LoRA GGUF)가, 실패하면 Gemini가 받는다.
     산책 경로는 메모리에 올린 보행 그래프에서 A*로 계산한다.
-    Flutter 모바일 앱은 동일 API를 공유한다.
+    Flutter 앱 길들은 같은 API를 쓴다. 쿠모니지는 이 모놀리스 밖의 별도 FastAPI 파드·PostgreSQL이다(ADR-0019).
 
 erd:
   description: >-
     Mova: movies·reviews·rankings·picks·chat_conversations·user_actions 등 영화 도메인 테이블과
     users·groups 인증 테이블. Gildle: walks·push_tokens.
-    두 도메인이 users 테이블을 공유하되, ORM 메타데이터는 앱별로 분리. 테이블 42개.
+    두 도메인이 users 테이블을 공유하되, ORM 메타데이터는 앱별로 분리. 테이블 42개(2026-09-30 기준). 쿠모니지는 별도 PostgreSQL.
 
 challenges:
   - title: "챗봇이 없는 사실을 지어낸다"
     situation: "\"누가 나와\"에 줄거리를 답하고, 없는 극장과 상영 시간을 말했다"
     cause: "6칸 슬롯 양식에 자리가 없는 질문은 정보가 사라졌고, 사실 문장까지 LLM에게 쓰게 했다"
-    solution: "도구 호출 에이전트로 전환 — 판단은 파인튜닝한 2.4B, 사실은 코드 템플릿, 가드(인자 근거·반복·호출 예산)는 코드"
-    result: "평가셋 86에서 77, 운영 회귀 하네스 단일턴 28/28"
+    solution: "도구 호출 에이전트를 만들어 평가(판단은 파인튜닝한 2.4B, 사실은 코드 템플릿, 가드는 코드). 운영은 8GB VRAM 문제로 6칸 이해 경로 유지(ADR-0010)"
+    result: "판단 모델 평가셋 86에서 77. 회귀 하네스(2026-11-09, 운영과 같은 설정의 임시 컨테이너) 단일턴 28/28은 에이전트를 켜도 꺼도 같다(켜면 멀티턴 17/20 → 19/20)"
   - title: "LoRA 서버 ↔ Gemini 자동 폴백"
     situation: "GPU 서버가 내려가면 추천 API가 그대로 실패했다"
     cause: "수동 환경 변수 전환에 의존했고, 폴백 어댑터를 만든 뒤에도 DI에 연결되지 않았다"
@@ -112,5 +112,7 @@ screenshots:
     caption: "Mova 작품 상세 — 예고편 · 출연진 · 비슷한 영화"
   - path: "/assets/img/screenshot-mova-ranking.png"
     caption: "Mova 박스오피스 랭킹"
+  - path: "/assets/img/screenshot-kumoniji-table.png"
+    caption: "Kumoniji 게임판 — 폰 가로, 봇 3명과 싱글"
   - path: "/assets/img/screenshot-gildle-map.png"
     caption: "Gildle 지도 — 계절 모드 · 장소 검색 · 산책 시작"

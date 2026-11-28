@@ -32,15 +32,11 @@ nav_order: 1
 - [기술 스택](/mova/#기술-스택)
 - [트러블슈팅](/mova/#트러블슈팅)
 
-## 4. [Gildle — 산책 경로 추천](/gildle/)
+## 4. [Kumoniji — 4인 타일 게임](/kumoniji/)
 
-- [주요 기능](/gildle/#주요-기능)
-- [기능 요구 사항 (G-001 ~ G-010)](/gildle/#기능-요구-사항)
-- [데이터 파이프라인 (보행 그래프 · 환경 점수 · 건물 그림자)](/gildle/#데이터-파이프라인)
-- [경로 계산](/gildle/#경로-계산)
-- [웹 · 앱](/gildle/#웹--앱)
-- [아키텍처 (Clean Architecture)](/gildle/#아키텍처-clean-architecture)
-- [트러블슈팅](/gildle/#트러블슈팅)
+- [주요 기능](/kumoniji/#주요-기능)
+- [설계 판단 (서버 판정 · 봇 하네스 · 대전 · 재화 원장)](/kumoniji/#설계-판단)
+- [검증](/kumoniji/#검증)
 
 ## 5. [개발 수행 지침](/guidelines/)
 

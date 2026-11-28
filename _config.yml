@@ -1,6 +1,6 @@
 title: suvisdev
 description: >-
-  AI 영화 추천(Mova) · 반려견 산책 경로(Gildle) — 집 서버와 노트북으로 직접 운영하는 모듈러 모놀리식 풀스택 플랫폼
+  AI 영화 추천(Mova) · 4인 타일 게임(Kumoniji) — 노트북 한 대로 직접 운영하는 풀스택 개인 플랫폼(모듈러 모놀리식 백엔드 + 별도 게임 서버)
 baseurl: ""
 url: "https://jk.suvisdev.cloud"
 github_username: suvisdev
@@ -16,8 +16,6 @@ aux_links:
     - "https://github.com/suvisdev/suvisdev.cloud"
   "Demo":
     - "https://suvisdev.cloud"
-  "ATS":
-    - "https://ats.suvisdev.cloud"
 aux_links_new_tab: true
 
 heading_anchors: true

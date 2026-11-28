@@ -12,7 +12,8 @@ nav_order: 9
 | 용어 | 설명 |
 |------|------|
 | Mova | AI 영화 추천 서비스. Movie + Nova의 합성어 |
-| Gildle | 반려견 산책 경로 추천 서비스. Guild + Idle의 합성어 |
+| Kumoniji | 4인 타일 게임(쿠모니지). 서버(FastAPI)가 판정하고 Flutter 앱이 그린다 |
+| Gildle | 반려견 산책 경로 추천 앱(Play 출시 진행 중, 이 사이트에선 옛 기록만). Guild + Idle의 합성어 |
 | LoRA | Low-Rank Adaptation. 대형 언어모델을 적은 파라미터로 파인튜닝하는 기법 |
 | EXAONE | LG AI Research의 한국어 특화 대형 언어모델 |
 | AWQ | Activation-aware Weight Quantization. 초기에 쓴 양자화 방식 |
@@ -41,7 +42,7 @@ nav_order: 9
 |------|------|
 | Conventional Commits | `feat:`, `fix:`, `docs:`, `refactor:` 접두사 커밋 메시지 |
 | CLAUDE.md | 코딩 에이전트 인수인계 문서. 스택별로 작성 |
-| WORK_LOG_*.md | 영역별(Mova·Gildle·그 외) 일별 작업 일지 |
+| WORK_LOG_*.md | 영역별(Mova·Gildle·Kumoniji·그 외) 일별 작업 일지 |
 | LESSONS.md | 실패 → 원인 → 극복을 한 줄씩 모은 압축 기록 |
 | INTERVIEW_QUESTIONS.md | 그날 작업을 스스로 설명하기 위한 문답 |
 | ADR | Architecture Decision Record. 주요 설계 결정 기록 |
