@@ -35,7 +35,7 @@ bundle exec jekyll serve --host 0.0.0.0 --port 4000
 | `gildle.markdown` | Gildle — 기능·데이터 파이프라인·경로 계산·웹/앱 | 5 |
 | `guidelines.markdown` | 개발 수행 지침 | 6 |
 | `schedule.markdown` | 개발 일정·위험 관리 | 7 |
-| `devlog.markdown` | 개발 로그 목록(탭: 전체·Mova·Gildle·인프라) | 8 |
+| `devlog.markdown` | 개발 로그 목록(탭: 전체·Mova·Gildle·Kumoniji·인프라) | 8 |
 | `appendix.markdown` | 용어·서식 | 9 |
 | `issues.markdown` | 미결 항목·백로그 | 10 |
 | `_posts/` | 날짜별 개발 로그 | - |
@@ -49,8 +49,8 @@ bundle exec jekyll serve --host 0.0.0.0 --port 4000
 - 날짜와 무관한 현재 상태는 **페이지**에, 그날 있었던 일은 **포스트**(`_posts/YYYY-MM-DD-제목.markdown`)에 쓴다.
 - 포스트는 **그 시점의 기록**이다. 나중에 사실이 바뀌어도 고쳐 쓰지 않는다(당시 EC2였으면 EC2로 남긴다).
   현재 상태가 바뀌면 페이지를 고친다.
-- 포스트 front matter: `layout: default`, `title`, `date`, `categories`. 카테고리에 `mova`·`gildle`이 있으면
-  개발 로그의 해당 탭에, 둘 다 없으면 "인프라 · 보안" 탭에 나온다.
+- 포스트 front matter: `layout: default`, `title`, `date`, `categories`. 카테고리에 `mova`·`gildle`·`kumoniji`가 있으면
+  개발 로그의 해당 탭에, 셋 다 없으면 "인프라 · 보안" 탭에 나온다.
 - 새 페이지를 만들면 `toc.markdown`에 링크를 추가한다. 페이지의 제목(앵커)을 바꾸면 목차 링크도 같이 고친다.
 
 ### 상태가 바뀔 때 함께 고칠 곳

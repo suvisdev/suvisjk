@@ -40,6 +40,7 @@ nav_order: 8
   <button class="devlog-tab active" onclick="showTab('all')">전체</button>
   <button class="devlog-tab" onclick="showTab('mova')">Mova</button>
   <button class="devlog-tab" onclick="showTab('gildle')">Gildle</button>
+  <button class="devlog-tab" onclick="showTab('kumoniji')">Kumoniji</button>
   <button class="devlog-tab" onclick="showTab('infra')">인프라 · 보안</button>
 </div>
 
@@ -100,10 +101,31 @@ nav_order: 8
 
 </div>
 
+<div id="panel-kumoniji" class="devlog-panel">
+
+{% assign kumoniji_posts = site.posts | where_exp: "post", "post.categories contains 'kumoniji'" %}
+{% if kumoniji_posts.size > 0 %}
+<p style="color:#a78bfa; font-size:0.85rem; margin-bottom:1rem;">총 {{ kumoniji_posts.size }}건의 Kumoniji 개발 로그</p>
+{% for post in kumoniji_posts %}
+<div class="devlog-entry">
+  <p class="devlog-date">{{ post.date | date: "%Y년 %m월 %d일" }}</p>
+  <h3 class="devlog-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+  <div class="devlog-tags">
+    {% for cat in post.categories %}<span class="devlog-tag">{{ cat }}</span>{% endfor %}
+  </div>
+  {% if post.excerpt %}<div class="devlog-summary">{{ post.excerpt | strip_html | truncate: 120 }}</div>{% endif %}
+</div>
+{% endfor %}
+{% else %}
+<p style="color:#999;">아직 Kumoniji 관련 로그가 없습니다.</p>
+{% endif %}
+
+</div>
+
 <div id="panel-infra" class="devlog-panel">
 
 {% for post in site.posts %}
-{% unless post.categories contains 'mova' or post.categories contains 'gildle' %}
+{% unless post.categories contains 'mova' or post.categories contains 'gildle' or post.categories contains 'kumoniji' %}
 <div class="devlog-entry">
   <p class="devlog-date">{{ post.date | date: "%Y년 %m월 %d일" }}</p>
   <h3 class="devlog-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
