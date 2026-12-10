@@ -21,7 +21,7 @@ sub_projects:
       Gemini가 폴백과 리뷰 요약을 맡는 영화 플랫폼. 카탈로그 3,919편,
       봤어요·별점 기록, 에디터 리뷰, 박스오피스 랭킹, 예매 시간표.
   - name: "Kumoniji"
-    tagline: "타일 게임 앱 — 4인 쿠모니지 · 1:1 초롱 (Flutter 앱 · FastAPI 서버)"
+    tagline: "타일 게임 앱 — 4인 쿠모니지 · 1:1 초롱 · 4~6인 판도루 (Flutter 앱 · FastAPI 서버)"
     description: >-
       1~13 × 무늬 4개 52장으로 4인이 더 센 조합을 내며 손패를 먼저 터는 게임에
       1:1 반딧불이 병 게임 '초롱'을 더한 앱. 서버가 판정하고 앱은 상태만 그린다.
@@ -116,5 +116,7 @@ screenshots:
     caption: "Kumoniji 게임판 — 폰 가로, 봇 3명과 싱글"
   - path: "/assets/img/screenshot-chorong-duel.png"
     caption: "Kumoniji 초롱 대결 — 폰 가로, 1:1 반딧불이 병"
+  - path: "/assets/img/screenshot-pandoru-table.png"
+    caption: "Kumoniji 판도루 — 폰 가로, 4~6인 깜짝 상자"
   - path: "/assets/img/screenshot-gildle-map.png"
     caption: "Gildle 지도 — 계절 모드 · 장소 검색 · 산책 시작"
