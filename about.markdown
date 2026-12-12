@@ -32,7 +32,7 @@ nav_order: 2
 
 ### [Mova — AI 영화 추천](/mova/)
 
-문장을 6칸으로 읽어 조건을 뽑고 파인튜닝한 EXAONE 3.5 2.4B LoRA가 추천을 맡으며(판단 에이전트는 꺼 둠), Gemini가 폴백과 리뷰 요약을 맡는 영화 플랫폼. 카탈로그 3,919편.
+문장을 6칸으로 읽어 조건을 뽑고 파인튜닝한 EXAONE 3.5 2.4B LoRA가 추천을 맡으며(판단 에이전트는 꺼 둠), Gemini가 폴백과 리뷰 요약을 맡는 영화 플랫폼. 카탈로그 3,947편.
 
 | 핵심 기능 | 구현 |
 |-----------|------|
@@ -63,7 +63,7 @@ nav_order: 2
 |------|------|
 | **백엔드** | Python 3.12 · FastAPI · PostgreSQL 16 + pgvector · Redis · SQLAlchemy 2.0 Async · Alembic |
 | **프론트엔드** | Next.js 16 · TypeScript 5.7 · React 19 · Tailwind CSS 4 · shadcn/ui · 네이버 지도 JS v3 |
-| **모바일** | Flutter · Dart — 쿠모니지(가로 고정, 4개 언어), 길들(카카오 로그인 SDK · 네이버 지도 SDK) |
+| **모바일** | Flutter · Dart — 쿠모니지(가로 고정, 4개 언어). 길들(카카오 로그인 SDK · 네이버 지도 SDK)은 2026-12-06 보관 |
 | **AI/ML** | EXAONE 3.5 2.4B LoRA(추천 GGUF Q5_K_M · 판단 에이전트 v9, 운영 꺼 둠) · EXAONE 3.5 7.8B(6칸 이해·홈 채팅·뉴스 요약) · Google Gemini(폴백·리뷰 요약) · pgvector RAG |
 | **데이터** | TMDB API · KOFIC/KOBIS API · 카카오 로컬 API · 브이월드 건물 · OpenStreetMap / osmnx · SRTM 고도 |
 | **인프라** | 노트북 온프레미스 k3s(backend·auth·cloudflared 파드) · Docker(db·redis) · llama.cpp lora-server · Ollama · Cloudflare Tunnel · Vercel · AWS S3 |
@@ -121,7 +121,7 @@ nav_order: 2
 단일 배포 단위(FastAPI)에서 앱 간 경계를 명확히 분리하는 구조다.
 
 - **Hub (ontology)** — 공통 크롤링·AI 파이프라인·이벤트 버스. Spoke를 import하지 않는다.
-- **Spoke (mova·gildle·viewer 등)** — 각 도메인 로직. Hub만 import 가능, Spoke 간 직접 import 금지.
+- **Spoke (mova·news·portfolio·viewer 등)** — 각 도메인 로직. gildle은 2026-12-06 별도 저장소로 보관했다. Hub만 import 가능, Spoke 간 직접 import 금지.
 - **`import-linter`** — 커밋 시 의존 방향을 자동 검사한다.
 
 | 의존 방향 | 허용 |
@@ -237,7 +237,7 @@ Mova의 영화 도메인 테이블과 Gildle의 보행 그래프 테이블이 us
 ```
 
 - 마이그레이션: Alembic (2026-09-30 기준 리비전 42개·테이블 42개, head `20260930_0001`. 2026-11-08 노트북 이관 때는 테이블 69개를 대조)
-- Mova: movies 3,919편 · actors 21,551명 · tags 13,277개 · reviews 455건 · hub_knowledge 3,756건
+- Mova: movies 3,947편 · actors 21,551명 · tags 13,349개 · reviews 778건 · 영화 검색 색인 3,499건(2026-12-12)
 - Gildle: 보행 그래프 노드 164,740 · 간선 약 23만(`scored_edges.json`), 그늘 표 월별 12벌
 
 ---
@@ -286,11 +286,12 @@ Mova의 영화 도메인 테이블과 Gildle의 보행 그래프 테이블이 us
 
 | 영역 | 테스트 수 | 방법 |
 |------|----------|------|
-| Mova | 484 | pytest, 유스케이스·리포지토리·API 레이어별 |
-| Gildle | 256 | pytest, Clean Architecture 레이어별 단위·통합 |
-| Ontology(허브) · 인증 등 | 330+ | 에이전트 루프, RAG, 인증 게이트웨이 |
-| 전체 백엔드 | **1,077 passed** | `pytest -m "not gpu and not ollama"` |
-| 운영 회귀 하네스 | 단일턴 28 · 멀티턴 20(2026-11-09 운영 설정 17/20) | 배포 전후 실제 채팅 API에 같은 질의를 보내 비교 |
+| Mova | 534 | pytest, 유스케이스·리포지토리·API 레이어별 |
+| News · 홈 AI 채팅(portfolio) | 168 · 64 | pytest |
+| Ontology(허브) · 인증 등 | 나머지 | 에이전트 루프, RAG, 인증 게이트웨이 |
+| 전체 백엔드 | **테스트 함수 1,062개** | `pytest -m "not gpu and not ollama"` (2026-12-12 함수 수 집계. 길들 테스트는 저장소와 함께 옮김) |
+| 운영 회귀 하네스 | 단일턴 28 · 멀티턴 20(2026-12-12 운영 28/28 · 19/20) | 배포 전후 실제 채팅 API에 같은 질의를 보내 비교 |
+| 검색 평가 | 줄거리·배우 95 · 분위기 32 · 고전·최근 20문항 | 실제 채팅 코드로 후보 12편을 뽑아 Hit@12·P@12 |
 | 프론트엔드 | - | `pnpm type-check` (tsc --noEmit) + `pnpm lint` |
 | 길들 앱 | - | `flutter analyze` + `flutter test` |
 | 쿠모니지 서버 · 앱 | 793 · 419 | pytest(세 게임 규칙 사례 포함) · `flutter test`(2026-12-06, 별도 서비스) |

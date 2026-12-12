@@ -31,7 +31,7 @@ nav_order: 3
 | 박스오피스 랭킹 | 일별/주간/월간 한국 박스오피스 집계 | KOFIC API |
 | 예매 시간표 | 지역·날짜로 상영관과 회차 조회 | 카카오 로컬, 롯데시네마 시간표 |
 | 개봉 예정작 | 한국 개봉 예정 영화 자동 갱신, 월별 그룹핑 | TMDB API |
-| 카탈로그 | 영화 3,919편 · 배우 2만여 명 · 태그 1.3만 개 · RAG 문서 3,756건 | TMDB·KOFIC 배치 수집, pgvector HNSW(bge-m3 1024차원) |
+| 카탈로그 | 영화 3,947편 · 배우 2만여 명 · 태그 1.3만 개 · 영화 검색 색인 3,499건 | TMDB·KOFIC 배치 수집, pgvector(bge-m3 1024차원, 정확 정렬) |
 | 컬렉션 · 찜 · 마이페이지 | 개인 컬렉션, 찜 목록, 추천 기록, 내 리뷰 | - |
 
 ### Kumoniji — 타일 게임 앱
@@ -51,7 +51,7 @@ nav_order: 3
 
 | 기능 | 내용 |
 |------|------|
-| 모듈러 모놀리식 | Star Topology(Hub: ontology, Spoke: mova·gildle·viewer·analytics…), `import-linter` 의존 검사 |
+| 모듈러 모놀리식 | Star Topology(Hub: ontology, Spoke: mova·news·portfolio·viewer…), `import-linter` 의존 검사 |
 | Clean Architecture | Hexagonal (Ports & Adapters), 의존 방향 바깥→안쪽, SOLID 원칙 |
 | 에이전트 층 | 오케스트레이터(허브) → 에이전트(앱) → 도구 → 클라이언트. 학습한 2.4B가 도구를 고르게 만들었고(운영은 꺼 둠) 사실은 코드 템플릿이 답한다 |
 | 인증·보안 | OAuth 2.0 3사 + 이메일, httpOnly 쿠키 세션(BFF), IDOR 전수 수정(5건→0건), 관리자 RBAC |
