@@ -89,8 +89,8 @@ nav_order: 2
 │           ┌───────────┼───────────┐                      │
 │           ▼           ▼           ▼                      │
 │      backend 파드  auth 파드  Traefik 인그레스             │
-│      (쿠모니지는 별도 파드: 자체 FastAPI·계정·지갑·대전,   │
-│       kumoniji.suvisdev.cloud — 아래 모놀리스와 따로)     │
+│      (쿠모니지는 노트북 밖 — Google Cloud VM에서 자체     │
+│       FastAPI·계정·지갑·대전, 모놀리스와 따로)            │
 │           │                                              │
 ├───────────┼──────────────────────────────────────────────┤
 │      FastAPI  (모듈러 모놀리식 · Star Topology)            │
@@ -111,7 +111,7 @@ nav_order: 2
 
 프로덕션은 **GPU 노트북 한 대의 온프레미스**다(2026-11-08~, ADR-0008). k3s에서 앱(backend·auth·cloudflared 파드)을,
 도커에서 PostgreSQL·Redis를, 노트북 GPU에서 추천 모델 서버(lora-server)와 Ollama를 돌린다. 예비 서버가 없어서 노트북이
-꺼지거나 집 밖에 있으면 API와 쿠모니지가 멈춘다(Next.js 프론트는 Vercel이라 남음) — 무료·단순을 먼저 고른 대가로 알고 둔다.
+꺼지거나 집 밖에 있으면 API가 멈춘다(Next.js 프론트는 Vercel이라 남고, 쿠모니지 게임 서버는 2026-12-11부터 Google Cloud 가상 서버라 영향이 없다) — 무료·단순을 먼저 고른 대가로 알고 둔다.
 이전(2026-10-05~11-07)에는 집 서버와 노트북 두 대가 약 30초 안에 서로 넘겨받는 구성이었지만, 집 서버 DB가 반복해서
 쓰러지면서 예비 서버가 오히려 단일 장애점이 됐다. 그래서 덤프 한 번으로 노트북에 모으고 집 서버를 내렸다.
 클라우드 분리안은 검토 뒤 기각했다 — 백엔드가 유휴에도 2GB RAM이라 무료 인스턴스에 들어가지 않고, 백엔드↔GPU 지연이 늘어난다(2026-09-29).
@@ -179,14 +179,15 @@ adapter/outbound/pg/     ← PgRepository (ORM)
 
 | 환경 | 구성 | 특이사항 |
 |------|------|----------|
-| **노트북 (전부)** | k3s 파드(backend·auth·cloudflared, 쿠모니지) + Docker(PostgreSQL·Redis) + lora-server(:8200) + Ollama + 배포 러너 | RTX 4060 8GB를 7.8B·2.4B·lora가 나눠 쓰고, 임베딩은 CPU 변형. 꺼지면 API와 쿠모니지가 멈춘다(Next.js 프론트는 Vercel이라 남음) |
+| **노트북 (전부)** | k3s 파드(backend·auth·cloudflared) + Docker(PostgreSQL·Redis) + lora-server(:8200) + Ollama + 배포 러너 | RTX 4060 8GB를 7.8B·2.4B·lora가 나눠 쓰고, 임베딩은 CPU 변형. 꺼지면 API가 멈춘다(Next.js 프론트는 Vercel이라 남음) |
+| **Google Cloud VM** | 쿠모니지 서버(컴포즈: FastAPI·PostgreSQL) + Cloudflare 터널 | 2026-12-11 노트북에서 옮김(DB 덤프 복원 뒤 행 수·내용 해시 대조). 테스터 기간용이고 정식 출시 때 VPS로 옮길 계획 |
 | **Colab** | LoRA 학습 → 병합 → GGUF 양자화 | 노트북 GPU는 운영 전용이라 학습은 코랩에서 끝낸다 |
 | **Vercel** | Next.js 프론트엔드 | main 머지 시 자동 배포 |
 | **집 서버** | 내림(2026-11-08) | DB 볼륨·덤프는 보존. 10-05~11-07에는 노트북과 서로 넘겨받는 예비였다 |
 | **EC2** | 중지 보관 | 2026-09-03 노트북으로 이전. 30GB 디스크·GPU 부재가 이전 사유 |
 
 백엔드(모놀리스) 배포는 GitHub Actions가 한다 — main에 백엔드가 머지되고 CI가 통과하면 노트북의 셀프호스티드 러너가 이미지를 빌드하고
-`./k8s/deploy.sh --external-db --build`로 롤아웃한다. `deploy.sh`는 `.env`를 Secret으로 변환해 주입하므로, `.env`가 없으면 스크립트가 즉시 실패해 compose 시절의 "빈 자격증명으로 DB 재생성" 사고는 구조적으로 재발하지 않는다. 쿠모니지는 따로 `./kumoniji/deploy.sh`로 손으로 배포한다.
+`./k8s/deploy.sh --external-db --build`로 롤아웃한다. `deploy.sh`는 `.env`를 Secret으로 변환해 주입하므로, `.env`가 없으면 스크립트가 즉시 실패해 compose 시절의 "빈 자격증명으로 DB 재생성" 사고는 구조적으로 재발하지 않는다. 쿠모니지는 별도 저장소의 GitHub Actions가 가상 서버로 배포한다.
 
 ### 추천 엔진 폴백
 
