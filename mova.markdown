@@ -81,7 +81,7 @@ MovaChatAgent ── 판단 모델(EXAONE 3.5 2.4B LoRA, GGUF, Ollama) ──→
 추천 요청 (6칸 경로의 추천 의도 / 에이전트 recommend_movies)
     │
     ▼
-RAG 후보 (pgvector HNSW, hub_knowledge) + 태그 실매칭 → 품질 하한·시리즈당 1편
+RAG 후보 (pgvector 정확 정렬, hub_knowledge) + 태그 실매칭 → 시리즈당 1편
     │
     ├─ lora-server :8200 (EXAONE 3.5 2.4B LoRA, llama.cpp GGUF Q5_K_M, 노트북 RTX 4060)
     └─ 실패·서킷 오픈 시 Gemini API 폴백 (자동, 60초 쿨다운 후 복귀)
@@ -91,6 +91,28 @@ RAG 후보 (pgvector HNSW, hub_knowledge) + 태그 실매칭 → 품질 하한·
   내보내기 판단은 노트북에서 GGUF로 다시 채점한 점수와 운영 회귀 하네스 기준.
 - Gemini 블라인드 비교(2026-09-29): 추천 픽 27건 중 Gemini 12·EXAONE 3·동률 12 — 패인은
   "3편을 채우려 주제 밖 작품을 끼움". 다음 학습 회차의 목표다.
+
+### 검색(RAG)과 평가 (2026-12 집중)
+
+2026-12-07부터 Mova의 주제를 RAG로 좁혔다. 검색을 바꿀 때는 평가셋 점수가 오르고 채팅 회귀 하네스가 나빠지지 않아야 넣는다.
+
+| 단계 | 지금 |
+|------|------|
+| 색인 | 영화 한 편이 문서 하나(줄거리 → 장르 → 출연 → 감독 → 개봉), bge-m3 1024차원, 약 3,500편 |
+| 검색 | 벡터 검색 8편(정확 정렬) + 태그·배우·국가 조건 검색을 합쳐 후보 12편 |
+| 거르기 | 연도 조건, 싫다고 한 장르, 이미 본·이미 소개한 영화, 시리즈당 1편 |
+| 생성 | 후보 안에서만 3편을 고르고 이유를 쓴다 |
+
+| 평가 | 값 (2026-12-12) |
+|------|------|
+| 후보 단계 — 줄거리·배우 95문항 | Hit@12 0.842 · MRR@12 0.585 |
+| 후보 단계 — 분위기 32문항 | P@12 0.529 |
+| 후보 단계 — 고전·최근 20문항 | P@12 0.787 |
+| 채팅 회귀 하네스 | 단일턴 28/28 · 멀티턴 19/20 |
+
+- 분위기 질문은 정답이 하나가 아니라 AI가 관련 여부를 판정한다. 같은 판정자를 두 번 돌린 일치율은 0.983, 다른 계열 판정자와는 0.909다. 장르처럼 DB 값으로 가릴 수 있는 문항은 코드로 판정한다.
+- 재 보고 넣지 않은 것: 하이브리드 검색(분위기 점수가 내림), 포스터 이미지 검색(한국어 질문에 이득 없음), 색인 보강 510편(분위기 P@8 0.598 → 0.578).
+- 상세: [Mova 열흘 — 주제를 RAG로 좁히고, 검색을 재는 방법부터 다시 세우다]({% post_url 2026-12-12-mova-rag-eval %})
 
 ### 에디터 리뷰 파이프라인
 
@@ -121,7 +143,7 @@ reviews 저장 (감정 라벨 · 뉴스 소스 수 · 출처 링크) → 상세 
 |------|------|
 | 백엔드 | Python 3.12 · FastAPI · PostgreSQL 16 + pgvector · Redis · SQLAlchemy 2.0 Async |
 | 프론트엔드 | Next.js 16 · TypeScript 5.7 · React 19 · Tailwind CSS 4 · shadcn/ui |
-| AI/ML | EXAONE 3.5 2.4B LoRA(추천 v5 · 판단 에이전트 v9는 꺼 둠) · EXAONE 3.5 2.4B(6칸 이해) · EXAONE 3.5 7.8B(홈 채팅·뉴스 요약) · Google Gemini(폴백·리뷰 요약) · pgvector RAG |
+| AI/ML | EXAONE 3.5 2.4B LoRA(추천 v5 · 판단 에이전트 v9는 꺼 둠) · EXAONE 3.5 7.8B(6칸 이해·홈 채팅·뉴스 요약, 2026-12-10부터 한 벌) · Google Gemini(폴백·리뷰 요약) · pgvector RAG |
 | 데이터 | TMDB API · KOFIC/KOBIS API · 카카오 로컬(영화관) · 롯데시네마 시간표 · Google News · 위키피디아 |
 | 인프라 | 노트북 k3s · Docker(DB·Redis) · llama.cpp · Ollama · Cloudflare Tunnel · AWS S3 |
 

@@ -64,7 +64,7 @@ nav_order: 2
 | **백엔드** | Python 3.12 · FastAPI · PostgreSQL 16 + pgvector · Redis · SQLAlchemy 2.0 Async · Alembic |
 | **프론트엔드** | Next.js 16 · TypeScript 5.7 · React 19 · Tailwind CSS 4 · shadcn/ui · 네이버 지도 JS v3 |
 | **모바일** | Flutter · Dart — 쿠모니지(가로 고정, 4개 언어), 길들(카카오 로그인 SDK · 네이버 지도 SDK) |
-| **AI/ML** | EXAONE 3.5 2.4B LoRA(추천 GGUF Q5_K_M · 판단 에이전트 v9, 운영 꺼 둠) · EXAONE 3.5 2.4B(6칸 이해) · EXAONE 3.5 7.8B(홈 채팅·뉴스 요약) · Google Gemini(폴백·리뷰 요약) · pgvector HNSW RAG |
+| **AI/ML** | EXAONE 3.5 2.4B LoRA(추천 GGUF Q5_K_M · 판단 에이전트 v9, 운영 꺼 둠) · EXAONE 3.5 7.8B(6칸 이해·홈 채팅·뉴스 요약) · Google Gemini(폴백·리뷰 요약) · pgvector RAG |
 | **데이터** | TMDB API · KOFIC/KOBIS API · 카카오 로컬 API · 브이월드 건물 · OpenStreetMap / osmnx · SRTM 고도 |
 | **인프라** | 노트북 온프레미스 k3s(backend·auth·cloudflared 파드) · Docker(db·redis) · llama.cpp lora-server · Ollama · Cloudflare Tunnel · Vercel · AWS S3 |
 
