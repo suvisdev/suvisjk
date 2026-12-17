@@ -66,7 +66,7 @@ nav_order: 2
 | **모바일** | Flutter · Dart — 쿠모니지(가로 고정, 4개 언어). 길들(카카오 로그인 SDK · 네이버 지도 SDK)은 2026-12-06 보관 |
 | **AI/ML** | EXAONE 3.5 2.4B LoRA(추천 GGUF Q5_K_M · 판단 에이전트 v9, 운영 꺼 둠) · EXAONE 3.5 7.8B(6칸 이해·홈 채팅·뉴스 요약) · Google Gemini(폴백·리뷰 요약) · pgvector RAG |
 | **데이터** | TMDB API · KOFIC/KOBIS API · 카카오 로컬 API · 브이월드 건물 · OpenStreetMap / osmnx · SRTM 고도 |
-| **인프라** | 노트북 온프레미스 k3s(backend·auth·cloudflared 파드) · Docker(db·redis) · llama.cpp lora-server · Ollama · Cloudflare Tunnel · Vercel · AWS S3 |
+| **인프라** | 노트북 온프레미스 k3s(backend·auth·cloudflared 파드) · Docker(db·redis) · llama.cpp lora-server · Ollama · Cloudflare Tunnel · Vercel · AWS S3 · Sentry(백엔드 오류 보고) |
 
 ---
 
@@ -189,6 +189,12 @@ adapter/outbound/pg/     ← PgRepository (ORM)
 백엔드(모놀리스) 배포는 GitHub Actions가 한다 — main에 백엔드가 머지되고 CI가 통과하면 노트북의 셀프호스티드 러너가 이미지를 빌드하고
 `./k8s/deploy.sh --external-db --build`로 롤아웃한다. `deploy.sh`는 `.env`를 Secret으로 변환해 주입하므로, `.env`가 없으면 스크립트가 즉시 실패해 compose 시절의 "빈 자격증명으로 DB 재생성" 사고는 구조적으로 재발하지 않는다. 쿠모니지는 별도 저장소의 GitHub Actions가 가상 서버로 배포한다.
 
+### 오류 보고와 자동 수리 초안 (2026-12-16)
+
+백엔드(mova·news·홈 AI)의 오류는 Sentry로 모은다. 오류만 보내고 개인정보는 보내기 전에 지운다. 운영 봇이 새 오류를 읽어
+고칠 만하다고 판단하면 GitHub Actions에서 Claude Code가 수정을 시도하고, CI와 같은 검사를 통과한 것만 **초안 PR**로 올린다.
+머지는 사람이 한다 — main에 머지되면 곧바로 운영에 배포되기 때문이다.
+
 ### 추천 엔진 폴백
 
 ```
@@ -220,6 +226,8 @@ Mova의 영화 도메인 테이블과 Gildle의 보행 그래프 테이블이 us
 │           ├── reviews (AI 자동 + 사용자 작성)           │
 │           ├── rankings (KOFIC 일별/주간/월간)           │
 │           ├── picks (추천 이력)                         │
+│           ├── mova_query_traces (검색 기록)              │
+│           ├── mova_glossary_candidates (새 용어 후보)     │
 │           └── watchlist · user_actions                │
 │                                                       │
 │  chat_conversations ── chat_messages                  │
@@ -233,12 +241,13 @@ Mova의 영화 도메인 테이블과 Gildle의 보행 그래프 테이블이 us
 │  route_nodes ── route_edges (초기 시범 데이터)          │
 │  * 서울 전역 그래프·그늘 표는 JSON 파일로 메모리 적재   │
 ├─ 관리 ────────────────────────────────────────────────┤
-│  visitor_activity · alembic_version                   │
+│  visitor_activity · visitor_event · visitor_presence  │
+│  alembic_version                                      │
 └───────────────────────────────────────────────────────┘
 ```
 
 - 마이그레이션: Alembic (2026-09-30 기준 리비전 42개·테이블 42개, head `20260930_0001`. 2026-11-08 노트북 이관 때는 테이블 69개를 대조)
-- Mova: movies 3,948편 · actors 21,551명 · tags 13,350개 · reviews 787건 · 영화 검색 색인 3,500건(2026-12-16)
+- Mova: movies 3,948편 · actors 21,551명 · tags 13,350개 · reviews 791건 · 영화 검색 색인 3,500건(2026-12-17)
 - Gildle: 보행 그래프 노드 164,740 · 간선 약 23만(`scored_edges.json`), 그늘 표 월별 12벌
 
 ---
@@ -287,10 +296,9 @@ Mova의 영화 도메인 테이블과 Gildle의 보행 그래프 테이블이 us
 
 | 영역 | 테스트 수 | 방법 |
 |------|----------|------|
-| Mova | 553 | pytest, 유스케이스·리포지토리·API 레이어별 |
-| News · 홈 AI 채팅(portfolio) | 168 · 64 | pytest |
-| Ontology(허브) · 인증 등 | 나머지 | 에이전트 루프, RAG, 인증 게이트웨이 |
-| 전체 백엔드 | **테스트 함수 1,110개** | `pytest -m "not gpu and not ollama"` (2026-12-16 함수 수 집계. 길들 테스트는 저장소와 함께 옮김) |
+| Mova | 595 | pytest, 유스케이스·리포지토리·API 레이어별 |
+| News · 홈 AI · Ontology(허브) · 인증 등 | 나머지 | 기사 분류, 에이전트 루프, RAG, 인증 게이트웨이 |
+| 전체 백엔드 | **테스트 함수 1,213개** | `pytest -m "not gpu and not ollama"` (2026-12-17 함수 수 집계. 길들 테스트는 저장소와 함께 옮김) |
 | 운영 회귀 하네스 | 단일턴 36 · 멀티턴 20(2026-12-15 운영 36/36 · 18/20) | 배포 전후 실제 채팅 API에 같은 질의를 보내 비교 |
 | 검색 평가 | 줄거리·배우 112 · 분위기 32 · 고전·최근 20문항 | 실제 채팅 코드로 후보 12편을 뽑아 Hit@12·P@12 |
 | 프론트엔드 | - | `pnpm type-check` (tsc --noEmit) + `pnpm lint` |

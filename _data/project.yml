@@ -18,7 +18,7 @@ sub_projects:
     tagline: "AI 영화 추천 · 채팅 에이전트 · 리뷰 · 랭킹"
     description: >-
       파인튜닝한 EXAONE 3.5 2.4B LoRA가 추천을 맡고(운영 채팅은 6칸 이해 경로, 판단 에이전트 v9는 꺼 둠)
-      Gemini가 폴백과 리뷰 요약을 맡는 영화 플랫폼. 카탈로그 3,947편,
+      Gemini가 폴백과 리뷰 요약을 맡는 영화 플랫폼. 카탈로그 3,948편,
       봤어요·별점 기록, 에디터 리뷰, 박스오피스 랭킹, 예매 시간표.
   - name: "Kumoniji"
     tagline: "타일 게임 앱 — 4인 쿠모니지 · 1:1 초롱 · 4~6인 판도루 (Flutter 앱 · FastAPI 서버)"
@@ -57,7 +57,7 @@ tech:
   - category: data
     items: ["TMDB API", "KOFIC/KOBIS API", "카카오 로컬 API", "롯데시네마 시간표", "Google News RSS"]
   - category: infra
-    items: ["k3s (노트북 한 대 온프레미스)", "Docker", "llama.cpp · Ollama", "Cloudflare Tunnel", "Vercel", "AWS S3", "Google Cloud VM (쿠모니지)"]
+    items: ["k3s (노트북 한 대 온프레미스)", "Docker", "llama.cpp · Ollama", "Cloudflare Tunnel", "Vercel", "AWS S3", "Google Cloud VM (쿠모니지)", "Sentry (백엔드 오류 보고)"]
 
 architecture:
   description: >-
